@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AD钙奶快乐补给大作战</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      background: #38bdf8;
+      overflow-x: hidden;
+      color: #152033;
+    }
+
+    .game {
+      position: relative;
+      width: 100vw;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px),
+        linear-gradient(180deg, #38bdf8 0%, #7dd3fc 46%, #86efac 100%);
+      background-size: 18px 18px, 18px 18px, 100% 100%;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      animation: slideDown 0.6s ease both;
+    }
+
+    .brand {
+      padding: 9px 14px;
+      border: 4px solid #fff;
+      border-radius: 14px;
+      background: #15803d;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 5px 5px 0 #064e3b;
+    }
+
+    .life {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 14px;
+      border: 4px solid #fff;
+      border-radius: 14px;
+      background: #fde047;
+      font-weight: 900;
+      box-shadow: 5px 5px 0 #854d0e;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 32px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      background: rgba(255,255,255,0.96);
+      border: 4px solid #111827;
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 8px 8px 0 #0b3157;
+      overflow: hidden;
+      animation: popIn 0.45s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.05;
+      color: #15803d;
+      font-weight: 900;
+      text-shadow: 3px 3px 0 #fff;
+      letter-spacing: -1px;
+    }
+
+    h2 {
+      font-size: 26px;
+      line-height: 1.25;
+      color: #15803d;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      margin-top: 12px;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .rule-box {
+      margin: 22px 0;
+      padding: 15px;
+      background: #f0fdf4;
+      border: 4px solid #15803d;
+      border-radius: 18px;
+      box-shadow: 4px 4px 0 #14532d;
+      text-align: left;
+    }
+
+    .rule-title {
+      color: #15803d;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 54px;
+      border: 4px solid #111827;
+      border-radius: 18px;
+      background: #fde047;
+      color: #111827;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 #111827;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #fef08a;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #111827;
+    }
+
+    .white-btn {
+      background: #fff;
+    }
+
+    .level-box {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 4px solid #fff;
+      border-radius: 18px;
+      background: #111827;
+      color: #fff;
+      box-shadow: 5px 5px 0 #082f49;
+      animation: popIn 0.3s ease both;
+    }
+
+    .level-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 16px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      overflow: hidden;
+    }
+
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: #4ade80;
+      transition: width 0.4s ease;
+    }
+
+    .mission-bar {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #111827;
+      color: #fff;
+      border: 3px solid #111827;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 #15803d;
+    }
+
+    .question-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 14px;
+      border: 4px solid #111827;
+      border-radius: 18px;
+      background: #f0fdf4;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #111827;
+      transition: 0.15s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-2px);
+      background: #fef9c3;
+    }
+
+    .option:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #111827;
+    }
+
+    .option-num {
+      width: 28px;
+      height: 28px;
+      margin-right: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      background: #15803d;
+      color: white;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .monster-panel {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 13px;
+      border: 4px solid #111827;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: 6px 6px 0 #0b3157;
+      animation: popIn 0.35s ease both;
+    }
+
+    .monster-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .monster-avatar {
+      position: relative;
+      width: 76px;
+      height: 70px;
+      border: 4px solid #111827;
+      border-radius: 18px 18px 24px 24px;
+      background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%);
+      box-shadow: 4px 4px 0 #111827;
+      flex-shrink: 0;
+      transform-origin: center;
+    }
+
+    .monster-avatar::before,
+    .monster-avatar::after {
+      content: "";
+      position: absolute;
+      top: 19px;
+      width: 13px;
+      height: 13px;
+      border: 3px solid #111827;
+      border-radius: 50%;
+      background: #fde047;
+    }
+
+    .monster-avatar::before {
+      left: 16px;
+    }
+
+    .monster-avatar::after {
+      right: 16px;
+    }
+
+    .monster-mouth {
+      position: absolute;
+      left: 24px;
+      bottom: 14px;
+      width: 28px;
+      height: 11px;
+      border: 3px solid #111827;
+      border-radius: 0 0 999px 999px;
+      background: #ef4444;
+    }
+
+    .monster-horn {
+      position: absolute;
+      top: -18px;
+      width: 17px;
+      height: 22px;
+      border: 3px solid #111827;
+      background: #fde047;
+      transform: rotate(45deg);
+    }
+
+    .horn-left {
+      left: 10px;
+    }
+
+    .horn-right {
+      right: 10px;
+      transform: rotate(-45deg);
+    }
+
+    .monster-avatar.hit {
+      animation: monsterHit 0.45s ease;
+      background: linear-gradient(180deg, #ef4444 0%, #a855f7 100%);
+    }
+
+    .monster-avatar.defeated {
+      animation: monsterDefeat 0.9s ease forwards;
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+    }
+
+    .monster-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .monster-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+
+    .monster-name {
+      color: #111827;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .monster-hp-text {
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .hp-bar {
+      height: 18px;
+      padding: 2px;
+      border: 3px solid #111827;
+      border-radius: 999px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .hp-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444, #f97316, #fde047);
+      transition: width 0.45s ease;
+    }
+
+    .monster-status {
+      margin-top: 7px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .damage-tip {
+      position: fixed;
+      z-index: 120;
+      pointer-events: none;
+      color: #ef4444;
+      font-size: 24px;
+      font-weight: 900;
+      text-shadow: 2px 2px 0 #fff;
+      animation: damageFly 0.9s ease-out forwards;
+    }
+
+    .reward-screen {
+      text-align: center;
+    }
+
+    .reward-title {
+      font-size: 30px;
+      color: #15803d;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .reward-card {
+      margin: 18px 0;
+      padding: 18px;
+      background: #fef9c3;
+      border: 4px solid #111827;
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 #111827;
+    }
+
+    .reward-big {
+      font-size: 44px;
+      font-weight: 900;
+      color: #ef4444;
+      line-height: 1.1;
+    }
+
+    .reward-small {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #334155;
+      font-weight: 800;
+    }
+
+    .attack-card {
+      text-align: center;
+    }
+
+    .final-bottle {
+      width: 86px;
+      height: 160px;
+      margin: 18px auto;
+      border: 5px solid #111827;
+      border-radius: 20px 20px 16px 16px;
+      background: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 50%, #fef3c7 100%);
+      box-shadow: 7px 7px 0 #111827;
+      position: relative;
+      transform: rotate(-4deg);
+      animation: bottleFloat 1.4s ease-in-out infinite;
+    }
+
+    .final-bottle::before {
+      content: "";
+      position: absolute;
+      top: -27px;
+      left: 24px;
+      width: 31px;
+      height: 29px;
+      border: 4px solid #111827;
+      border-bottom: none;
+      border-radius: 9px 9px 0 0;
+      background: #22c55e;
+    }
+
+    .final-bottle::after {
+      content: "AD";
+      position: absolute;
+      top: 43px;
+      left: 15px;
+      width: 48px;
+      height: 38px;
+      border-radius: 10px;
+      background: #15803d;
+      color: #fff;
+      border: 3px solid #111827;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .final-skill {
+      margin: 16px 0;
+      padding: 14px;
+      border: 4px solid #15803d;
+      border-radius: 18px;
+      background: #f0fdf4;
+      color: #334155;
+      font-size: 15px;
+      line-height: 1.7;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .result-buttons {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .poster-card {
+      position: relative;
+      width: 100%;
+      padding: 18px;
+      border: 4px solid #111827;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(253,224,71,0.9) 0, rgba(253,224,71,0) 28%),
+        radial-gradient(circle at 90% 20%, rgba(34,197,94,0.6) 0, rgba(34,197,94,0) 28%),
+        linear-gradient(180deg, #ffffff 0%, #f0fdf4 52%, #dcfce7 100%);
+      box-shadow: 9px 9px 0 #0b3157;
+      overflow: hidden;
+      animation: popIn 0.45s ease both;
+    }
+
+    .poster-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 3px dashed rgba(21,128,61,0.35);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .poster-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .poster-brand {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 4px solid #fff;
+      border-radius: 14px;
+      background: #15803d;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 #064e3b;
+    }
+
+    .poster-subtitle {
+      margin-top: 8px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .anniversary-badge {
+      width: 62px;
+      height: 62px;
+      border: 4px solid #111827;
+      border-radius: 50%;
+      background: #fde047;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.05;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 #111827;
+      transform: rotate(8deg);
+    }
+
+    .poster-main {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 10px 0 0;
+    }
+
+    .poster-tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: 3px 3px 0 #7f1d1d;
+    }
+
+    .score-circle {
+      width: 174px;
+      height: 174px;
+      margin: 0 auto 16px;
+      padding: 9px;
+      border-radius: 50%;
+      background: conic-gradient(#22c55e 0deg, #fde047 260deg, rgba(255,255,255,0.8) 260deg);
+      border: 5px solid #111827;
+      box-shadow: 7px 7px 0 #111827;
+    }
+
+    .score-circle-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid #15803d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .score-title {
+      font-size: 15px;
+      color: #64748b;
+      font-weight: 900;
+    }
+
+    .poster-score {
+      font-size: 64px;
+      line-height: 0.95;
+      color: #15803d;
+      font-weight: 900;
+    }
+
+    .score-unit {
+      font-size: 14px;
+      color: #ef4444;
+      font-weight: 900;
+    }
+
+    .poster-role-box {
+      margin: 14px 0;
+      padding: 13px;
+      border: 4px solid #111827;
+      border-radius: 20px;
+      background: #fef9c3;
+      box-shadow: 5px 5px 0 #111827;
+    }
+
+    .role-label {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .poster-role-name {
+      margin-top: 4px;
+      color: #ef4444;
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .poster-desc {
+      padding: 14px;
+      border: 4px solid #15803d;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.85);
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .reward-grid {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .reward-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 3px solid #111827;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 4px 4px 0 #111827;
+      text-align: left;
+    }
+
+    .reward-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #dcfce7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 3px solid #15803d;
+      flex-shrink: 0;
+    }
+
+    .reward-info b {
+      display: block;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .reward-info span {
+      display: block;
+      margin-top: 2px;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .poster-slogan {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #15803d;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 #064e3b;
+    }
+
+    .poster-share {
+      margin-top: 12px;
+      padding: 12px;
+      border: 3px solid #111827;
+      border-radius: 16px;
+      background: #111827;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.6;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .poster-bottom {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 3px dashed rgba(17,24,39,0.3);
+      text-align: center;
+    }
+
+    .poster-topic {
+      color: #ef4444;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .poster-tips {
+      margin-top: 4px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .poster-bottle {
+      position: absolute;
+      right: -10px;
+      bottom: 62px;
+      width: 58px;
+      height: 118px;
+      border: 4px solid #111827;
+      border-radius: 15px 15px 12px 12px;
+      background: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 50%, #fef3c7 100%);
+      box-shadow: 4px 4px 0 rgba(17,24,39,0.25);
+      transform: rotate(-10deg);
+      opacity: 0.92;
+    }
+
+    .poster-bottle::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      left: 15px;
+      width: 22px;
+      height: 22px;
+      border: 4px solid #111827;
+      border-bottom: none;
+      border-radius: 7px 7px 0 0;
+      background: #22c55e;
+    }
+
+    .poster-bottle::after {
+      content: "AD";
+      position: absolute;
+      top: 30px;
+      left: 9px;
+      width: 34px;
+      height: 30px;
+      border-radius: 8px;
+      background: #15803d;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      border: 3px solid #111827;
+    }
+
+    .pixel-bottle {
+      position: absolute;
+      right: -18px;
+      bottom: -10px;
+      width: 74px;
+      height: 150px;
+      border: 5px solid #111827;
+      border-radius: 18px 18px 14px 14px;
+      background: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 50%, #fef3c7 100%);
+      box-shadow: 5px 5px 0 rgba(17,24,39,0.3);
+      transform: rotate(-8deg);
+      opacity: 0.95;
+    }
+
+    .pixel-bottle::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      left: 19px;
+      width: 28px;
+      height: 25px;
+      border: 4px solid #111827;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: #22c55e;
+    }
+
+    .pixel-bottle::after {
+      content: "AD";
+      position: absolute;
+      top: 35px;
+      left: 12px;
+      width: 42px;
+      height: 35px;
+      border-radius: 8px;
+      background: #15803d;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      border: 3px solid #111827;
+    }
+
+    .milk-splash {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .milk-drop {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: 2px solid rgba(17,24,39,0.25);
+      border-radius: 50%;
+      animation: splash 2.2s ease-in-out infinite;
+    }
+
+    .milk-drop:nth-child(1) { left: 20px; top: 0; animation-delay: 0s; }
+    .milk-drop:nth-child(2) { left: 48px; top: 12px; animation-delay: .25s; width: 16px; height: 16px; }
+    .milk-drop:nth-child(3) { left: 76px; top: 4px; animation-delay: .5s; }
+    .milk-drop:nth-child(4) { left: 106px; top: 18px; animation-delay: .15s; width: 10px; height: 10px; }
+    .milk-drop:nth-child(5) { left: 138px; top: 2px; animation-delay: .35s; width: 14px; height: 14px; }
+
+    .milk-pool {
+      position: absolute;
+      left: 25px;
+      top: 30px;
+      width: 150px;
+      height: 26px;
+      background: #fff;
+      border: 3px solid rgba(17,24,39,0.2);
+      border-radius: 50%;
+      animation: poolPulse 2s ease-in-out infinite;
+    }
+
+    .floating {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      font-size: 28px;
+      animation: float 2.6s ease-in-out infinite;
+      filter: drop-shadow(2px 2px 0 rgba(17,24,39,0.25));
+    }
+
+    .coin1 { left: 24px; top: 130px; animation-delay: .1s; }
+    .coin2 { right: 30px; top: 190px; animation-delay: .4s; }
+    .coin3 { left: 36px; bottom: 140px; animation-delay: .8s; }
+    .star1 { right: 48px; bottom: 210px; animation-delay: .2s; }
+    .spark1 { left: 20px; top: 310px; animation-delay: .6s; }
+    .spark2 { right: 22px; top: 420px; animation-delay: .9s; }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.78);
+      border-radius: 999px;
+      filter: blur(1px);
+      z-index: 0;
+      animation: cloudMove 8s ease-in-out infinite;
+    }
+
+    .cloud1 { width: 90px; height: 28px; left: 20px; top: 90px; }
+    .cloud2 { width: 70px; height: 22px; right: 30px; top: 145px; animation-delay: 1s; }
+    .cloud3 { width: 100px; height: 28px; left: 100px; bottom: 95px; animation-delay: 1.8s; }
+
+    .burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 22px;
+      animation: burst 0.9s ease-out forwards;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 10;
+      padding-bottom: 8px;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      text-shadow: 1px 1px 0 #0f172a;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-13px) rotate(8deg); }
+    }
+
+    @keyframes cloudMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(16px); }
+    }
+
+    @keyframes splash {
+      0%, 100% { transform: translateY(0) scale(1); opacity: .85; }
+      50% { transform: translateY(-22px) scale(1.15); opacity: 1; }
+    }
+
+    @keyframes poolPulse {
+      0%, 100% { transform: scaleX(1); opacity: .95; }
+      50% { transform: scaleX(1.08); opacity: .75; }
+    }
+
+    @keyframes burst {
+      0% { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.5) rotate(90deg); }
+    }
+
+    @keyframes monsterHit {
+      0% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-5deg); }
+      40% { transform: translateX(8px) rotate(5deg); }
+      60% { transform: translateX(-5px) rotate(-3deg); }
+      80% { transform: translateX(5px) rotate(3deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    @keyframes monsterDefeat {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+      100% { transform: scale(0.82) rotate(-12deg); opacity: 0.45; }
+    }
+
+    @keyframes damageFly {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-58px) scale(1.35); }
+    }
+
+    @keyframes bottleFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 40px; }
+      h2 { font-size: 23px; }
+      .card { padding: 18px; }
+      .monster-avatar { width: 68px; height: 64px; }
+      .poster-card { padding: 15px; }
+      .score-circle { width: 154px; height: 154px; }
+      .poster-score { font-size: 56px; }
+      .poster-role-name { font-size: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div class="floating coin1">🪙</div>
+    <div class="floating coin2">🪙</div>
+    <div class="floating coin3">🪙</div>
+    <div class="floating star1">⭐</div>
+    <div class="floating spark1">✨</div>
+    <div class="floating spark2">💥</div>
+
+    <div class="milk-splash" style="left: 50%; bottom: 45px; transform: translateX(-50%);">
+      <div class="milk-pool"></div>
+      <div class="milk-drop"></div>
+      <div class="milk-drop"></div>
+      <div class="milk-drop"></div>
+      <div class="milk-drop"></div>
+      <div class="milk-drop"></div>
+    </div>
+
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">AD钙奶</div>
+        <div class="life" id="energyText">🪙 x0</div>
+      </header>
+
+      <main class="main">
+        <section id="startScreen" class="screen active">
+          <div class="card" style="text-align:center;">
+            <div class="pixel-bottle"></div>
+            <div class="tag">H5互动闯关</div>
+            <h1>快乐补给<br>大作战</h1>
+            <p class="desc">
+              不开心怪兽正在入侵快乐星球！完成5个快乐关卡，每过一关都能攻击怪兽一次，最后用 AD钙奶发动快乐补给终结技。
+            </p>
+
+            <div class="rule-box">
+              <div class="rule-title">🎮 游戏规则</div>
+              <div class="rule-text">
+                答题闯关 → 攻击不开心怪兽 → 怪兽掉血 → 使用 AD钙奶完成最后一击 → 生成专属快乐通关报告。
+              </div>
+            </div>
+
+            <button class="btn" onclick="startGame(event)">开始闯关</button>
+          </div>
+        </section>
+
+        <section id="questionScreen" class="screen">
+          <div class="level-box">
+            <div class="level-row">
+              <span id="levelText">LEVEL 1/5</span>
+              <span id="progressText">快乐加载 0%</span>
+            </div>
+            <div class="progress">
+              <div id="progressInner" class="progress-inner"></div>
+            </div>
+          </div>
+
+          <div class="monster-panel">
+            <div class="monster-top">
+              <div class="monster-avatar">
+                <div class="monster-horn horn-left"></div>
+                <div class="monster-horn horn-right"></div>
+                <div class="monster-mouth"></div>
+              </div>
+              <div class="monster-info">
+                <div class="monster-name-row">
+                  <div class="monster-name">不开心怪兽</div>
+                  <div class="monster-hp-text">HP <span class="monster-hp-num">100</span>/100</div>
+                </div>
+                <div class="hp-bar">
+                  <div class="hp-fill"></div>
+                </div>
+                <div class="monster-status">状态：正在释放低气压，需要快乐补给！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div id="missionBar" class="mission-bar"></div>
+            <div class="question-tag">⚡ 快乐攻击准备中</div>
+            <h2 id="questionTitle"></h2>
+            <p id="questionDesc" class="desc"></p>
+            <div id="optionsBox" class="options"></div>
+          </div>
+        </section>
+
+        <section id="rewardScreen" class="screen">
+          <div class="monster-panel">
+            <div class="monster-top">
+              <div class="monster-avatar">
+                <div class="monster-horn horn-left"></div>
+                <div class="monster-horn horn-right"></div>
+                <div class="monster-mouth"></div>
+              </div>
+              <div class="monster-info">
+                <div class="monster-name-row">
+                  <div class="monster-name">不开心怪兽</div>
+                  <div class="monster-hp-text">HP <span class="monster-hp-num">100</span>/100</div>
+                </div>
+                <div class="hp-bar">
+                  <div class="hp-fill"></div>
+                </div>
+                <div class="monster-status">状态：被快乐攻击命中，HP 正在下降！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card reward-screen">
+            <div class="reward-title">🎉 攻击命中！</div>
+            <p id="rewardDesc" class="desc"></p>
+
+            <div class="reward-card">
+              <div id="rewardCoin" class="reward-big">+0</div>
+              <div class="reward-small">获得快乐金币</div>
+            </div>
+
+            <button id="nextBtn" class="btn" onclick="nextLevel(event)">进入下一关</button>
+          </div>
+        </section>
+
+        <section id="finalAttackScreen" class="screen">
+          <div class="monster-panel">
+            <div class="monster-top">
+              <div class="monster-avatar">
+                <div class="monster-horn horn-left"></div>
+                <div class="monster-horn horn-right"></div>
+                <div class="monster-mouth"></div>
+              </div>
+              <div class="monster-info">
+                <div class="monster-name-row">
+                  <div class="monster-name">不开心怪兽</div>
+                  <div class="monster-hp-text">HP <span class="monster-hp-num">10</span>/100</div>
+                </div>
+                <div class="hp-bar">
+                  <div class="hp-fill"></div>
+                </div>
+                <div class="monster-status">状态：仅剩最后一点不开心能量！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card attack-card">
+            <div class="tag">最终技能已解锁</div>
+            <h2>使用 AD钙奶<br>发动快乐补给最后一击！</h2>
+
+            <div class="final-bottle"></div>
+
+            <div class="final-skill">
+              技能说明：释放「AD钙奶快乐补给冲击」，清空不开心怪兽剩余 HP，并生成你的快乐通关报告。
+            </div>
+
+            <button class="btn" onclick="useFinalAttack(event)">使用 AD钙奶最后一击</button>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="screen">
+          <div class="poster-card">
+            <div class="poster-header">
+              <div>
+                <div class="poster-brand">AD钙奶快乐补给站</div>
+                <div class="poster-subtitle">30周年限定快乐通关报告</div>
+              </div>
+              <div class="anniversary-badge">30<br>YEARS</div>
+            </div>
+
+            <div class="poster-main">
+              <div class="poster-tag">🏆 不开心怪兽击退成功</div>
+
+              <div id="scoreCircle" class="score-circle">
+                <div class="score-circle-inner">
+                  <div class="score-title">快乐值</div>
+                  <div id="scoreText" class="poster-score">0</div>
+                  <div class="score-unit">/100</div>
+                </div>
+              </div>
+
+              <div class="poster-role-box">
+                <div class="role-label">获得称号</div>
+                <div id="roleName" class="poster-role-name"></div>
+              </div>
+
+              <div id="resultText" class="poster-desc"></div>
+
+              <div class="reward-grid">
+                <div class="reward-item">
+                  <div class="reward-icon">🥛</div>
+                  <div class="reward-info">
+                    <b>终结道具</b>
+                    <span>AD钙奶快乐补给</span>
+                  </div>
+                </div>
+
+                <div class="reward-item">
+                  <div class="reward-icon">💥</div>
+                  <div class="reward-info">
+                    <b>快乐伤害</b>
+                    <span id="damageResult">100 点</span>
+                  </div>
+                </div>
+
+                <div class="reward-item">
+                  <div class="reward-icon">🪙</div>
+                  <div class="reward-info">
+                    <b>金币收集</b>
+                    <span id="coinResult">0 枚</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="poster-slogan">
+                用 AD钙奶补给快乐，击退今天的不开心！
+              </div>
+
+              <div id="shareBox" class="poster-share"></div>
+            </div>
+
+            <div class="poster-bottom">
+              <div class="poster-topic">#快乐万岁不打烊#</div>
+              <div class="poster-tips">截图分享你的快乐战绩，召唤朋友一起击退不开心</div>
+            </div>
+
+            <div class="poster-bottle"></div>
+          </div>
+
+          <div class="result-buttons">
+            <button id="copyBtn" class="btn" onclick="copyShare(event)">复制分享</button>
+            <button class="btn white-btn" onclick="restartGame(event)">再玩一次</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">#快乐万岁不打烊# ｜ AD钙奶快乐补给大作战</footer>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 1,
+        mission: "关卡任务：快乐电量检测",
+        title: "今天你的快乐电量还剩多少？",
+        desc: "第一关：检测你的快乐基础值。",
+        damage: 18,
+        options: [
+          { text: "满格！今天状态很好", score: 25, tag: "sunny", coin: 25 },
+          { text: "还行，能撑到下课", score: 15, tag: "normal", coin: 18 },
+          { text: "快没电了，想躺平", score: 5, tag: "tired", coin: 10 },
+          { text: "已经掉线，需要补给", score: 0, tag: "offline", coin: 8 }
+        ]
+      },
+      {
+        id: 2,
+        mission: "关卡任务：压力怪扫描",
+        title: "哪件事最容易让你快乐掉线？",
+        desc: "第二关：AI正在扫描你的压力来源。",
+        damage: 17,
+        options: [
+          { text: "早八和满课表", score: 8, tag: "morning", coin: 14 },
+          { text: "DDL 和小组作业", score: 6, tag: "ddl", coin: 13 },
+          { text: "实习、考证、未来规划", score: 4, tag: "future", coin: 12 },
+          { text: "社交消耗，想一个人静静", score: 7, tag: "social", coin: 15 }
+        ]
+      },
+      {
+        id: 3,
+        mission: "关卡任务：AD补给选择",
+        title: "如果给你一瓶 AD钙奶，你会在什么时候喝？",
+        desc: "第三关：匹配你的快乐补给场景。",
+        damage: 18,
+        options: [
+          { text: "课间休息，立刻回血", score: 18, tag: "class", coin: 18 },
+          { text: "宿舍发呆，边喝边放空", score: 16, tag: "dorm", coin: 16 },
+          { text: "和朋友一起打卡拍照", score: 22, tag: "share", coin: 22 },
+          { text: "熬夜赶作业，给自己加油", score: 14, tag: "night", coin: 14 }
+        ]
+      },
+      {
+        id: 4,
+        mission: "关卡任务：像素副本解锁",
+        title: "你最想解锁哪种快乐任务？",
+        desc: "第四关：选择你的像素城副本。",
+        damage: 19,
+        options: [
+          { text: "校园快闪闯关", score: 20, tag: "challenge", coin: 20 },
+          { text: "联名奶茶隐藏款", score: 18, tag: "drink", coin: 18 },
+          { text: "盲盒周边抽取", score: 19, tag: "blindbox", coin: 19 },
+          { text: "写给未来自己的快乐存档", score: 17, tag: "memory", coin: 17 }
+        ]
+      },
+      {
+        id: 5,
+        mission: "关卡任务：快乐传播判定",
+        title: "你愿意把快乐战绩分享到哪里？",
+        desc: "最终关：判定你的传播属性。",
+        damage: 18,
+        options: [
+          { text: "小红书，配图发笔记", score: 16, tag: "redbook", coin: 16 },
+          { text: "抖音，拍个快乐挑战", score: 18, tag: "douyin", coin: 18 },
+          { text: "朋友圈，低调晒一下", score: 14, tag: "moments", coin: 14 },
+          { text: "校园群，喊朋友一起玩", score: 20, tag: "campus", coin: 20 }
+        ]
+      }
+    ];
+
+    const rolePool = [
+      {
+        key: "morning",
+        name: "早八掉线玩家",
+        slogan: "你的快乐不是消失了，只是还没开机。",
+        advice: "今日通关建议：AD钙奶补给 + 操场晒太阳一次。"
+      },
+      {
+        key: "ddl",
+        name: "DDL闯关玩家",
+        slogan: "任务很多，但你依然可以边打怪边快乐。",
+        advice: "今日通关建议：AD钙奶补给 + 把大任务拆成小关卡。"
+      },
+      {
+        key: "social",
+        name: "社恐待机玩家",
+        slogan: "不是不想快乐，只是需要一点私人缓冲区。",
+        advice: "今日通关建议：AD钙奶补给 + 一段不被打扰的独处时间。"
+      },
+      {
+        key: "share",
+        name: "快乐开麦玩家",
+        slogan: "你的快乐值适合组队扩散，越分享越满格。",
+        advice: "今日通关建议：AD钙奶补给 + 叫朋友一起打卡。"
+      },
+      {
+        key: "memory",
+        name: "童年存档玩家",
+        slogan: "你不是怀旧，你是在把快乐重新保存。",
+        advice: "今日通关建议：AD钙奶补给 + 写一封给未来自己的信。"
+      }
+    ];
+
+    let step = 0;
+    let answers = [];
+    let result = null;
+    let shareText = "";
+    let totalCoins = 0;
+    let monsterHp = 100;
+    let totalDamage = 0;
+    let lastReward = 0;
+    let lastDamage = 0;
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(function(screen) {
+        screen.classList.remove("active");
+      });
+
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add("active");
+      }
+    }
+
+    function updateEnergy() {
+      document.getElementById("energyText").textContent = "🪙 x" + totalCoins;
+    }
+
+    function updateMonster() {
+      const hpValue = Math.max(0, monsterHp);
+      const fills = document.querySelectorAll(".hp-fill");
+      const hpNums = document.querySelectorAll(".monster-hp-num");
+
+      fills.forEach(function(fill) {
+        fill.style.width = hpValue + "%";
+      });
+
+      hpNums.forEach(function(num) {
+        num.textContent = hpValue;
+      });
+    }
+
+    function createBurst(x, y) {
+      const items = ["🪙", "✨", "🥛", "⭐", "💥", "❤️"];
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("div");
+        el.className = "burst";
+        el.textContent = items[Math.floor(Math.random() * items.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 45 + Math.random() * 90;
+        const dx = Math.cos(angle) * distance + "px";
+        const dy = Math.sin(angle) * distance + "px";
+
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.setProperty("--x", dx);
+        el.style.setProperty("--y", dy);
+
+        document.body.appendChild(el);
+
+        setTimeout(function() {
+          el.remove();
+        }, 900);
+      }
+    }
+
+    function showDamageTip(text) {
+      const el = document.createElement("div");
+      el.className = "damage-tip";
+      el.textContent = text;
+      el.style.left = window.innerWidth / 2 - 48 + "px";
+      el.style.top = window.innerHeight / 2 - 120 + "px";
+      document.body.appendChild(el);
+
+      setTimeout(function() {
+        el.remove();
+      }, 900);
+    }
+
+    function hitMonster() {
+      document.querySelectorAll(".monster-avatar").forEach(function(monster) {
+        monster.classList.remove("hit");
+        void monster.offsetWidth;
+        monster.classList.add("hit");
+
+        setTimeout(function() {
+          monster.classList.remove("hit");
+        }, 450);
+      });
+    }
+
+    function defeatMonster() {
+      document.querySelectorAll(".monster-avatar").forEach(function(monster) {
+        monster.classList.add("defeated");
+      });
+    }
+
+    function startGame(event) {
+      step = 0;
+      answers = [];
+      result = null;
+      shareText = "";
+      totalCoins = 0;
+      monsterHp = 100;
+      totalDamage = 0;
+      lastReward = 0;
+      lastDamage = 0;
+
+      document.querySelectorAll(".monster-avatar").forEach(function(monster) {
+        monster.classList.remove("defeated");
+        monster.classList.remove("hit");
+      });
+
+      updateEnergy();
+      updateMonster();
+
+      if (event) {
+        const rect = event.target.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const current = questions[step];
+      const progress = Math.round((step / questions.length) * 100);
+
+      document.getElementById("levelText").textContent = "LEVEL " + current.id + "/5";
+      document.getElementById("progressText").textContent = "快乐加载 " + progress + "%";
+      document.getElementById("progressInner").style.width = progress + "%";
+      document.getElementById("missionBar").textContent = "🎮 " + current.mission;
+      document.getElementById("questionTitle").textContent = current.title;
+      document.getElementById("questionDesc").textContent = current.desc;
+
+      const optionsBox = document.getElementById("optionsBox");
+      optionsBox.innerHTML = "";
+
+      current.options.forEach(function(option, index) {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerHTML = '<span class="option-num">' + (index + 1) + '</span>' + option.text;
+
+        btn.onclick = function(e) {
+          createBurst(e.clientX, e.clientY);
+          chooseOption(option);
+        };
+
+        optionsBox.appendChild(btn);
+      });
+
+      updateMonster();
+      showScreen("questionScreen");
+    }
+
+    function chooseOption(option) {
+      const current = questions[step];
+
+      answers.push(option);
+      lastReward = option.coin;
+      lastDamage = current.damage;
+
+      totalCoins += option.coin;
+      monsterHp = Math.max(10, monsterHp - current.damage);
+      totalDamage += current.damage;
+
+      updateEnergy();
+      updateMonster();
+
+      document.getElementById("rewardDesc").textContent =
+        "你完成了第 " + (step + 1) + " 关，对不开心怪兽造成 " + lastDamage + " 点快乐伤害！";
+
+      document.getElementById("rewardCoin").textContent = "+" + lastReward;
+
+      if (step >= questions.length - 1) {
+        document.getElementById("nextBtn").textContent = "解锁最后一击";
+      } else {
+        document.getElementById("nextBtn").textContent = "进入下一关";
+      }
+
+      showScreen("rewardScreen");
+
+      setTimeout(function() {
+        hitMonster();
+        showDamageTip("-" + lastDamage + " HP");
+        createBurst(window.innerWidth / 2, window.innerHeight / 2 - 100);
+      }, 160);
+    }
+
+    function nextLevel(event) {
+      if (event) {
+        const rect = event.target.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      step += 1;
+
+      if (step >= questions.length) {
+        updateMonster();
+        showScreen("finalAttackScreen");
+      } else {
+        showQuestion();
+      }
+    }
+
+    function useFinalAttack(event) {
+      if (event) {
+        const rect = event.target.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      monsterHp = 0;
+      totalDamage = 100;
+      updateMonster();
+
+      hitMonster();
+      showDamageTip("AD钙奶最后一击！");
+      createBurst(window.innerWidth / 2, window.innerHeight / 2);
+
+      setTimeout(function() {
+        defeatMonster();
+      }, 250);
+
+      setTimeout(function() {
+        result = getResult(answers);
+        showResult();
+      }, 950);
+    }
+
+    function getResult(answers) {
+      const raw = answers.reduce(function(sum, item) {
+        return sum + item.score;
+      }, 0);
+
+      const coinBonus = Math.round(totalCoins * 0.15);
+      const score = Math.min(100, Math.max(12, Math.round(raw * 0.75 + coinBonus + 8)));
+
+      const tagCount = {};
+
+      answers.forEach(function(item) {
+        tagCount[item.tag] = (tagCount[item.tag] || 0) + 1;
+      });
+
+      const priority = ["morning", "ddl", "social", "share", "memory"];
+
+      priority.sort(function(a, b) {
+        return (tagCount[b] || 0) - (tagCount[a] || 0);
+      });
+
+      let role = rolePool.find(function(r) {
+        return r.key === priority[0];
+      }) || rolePool[1];
+
+      if (score >= 85) {
+        role = {
+          name: "快乐满格玩家",
+          slogan: "你的快乐值已经满格上线，适合带队开启快乐副本。",
+          advice: "今日通关建议：AD钙奶补给 + 把快乐传给身边人。"
+        };
+      } else if (score < 45) {
+        role = {
+          name: "快乐急救玩家",
+          slogan: "系统检测到快乐值偏低，请立即领取快乐补给。",
+          advice: "今日通关建议：AD钙奶补给 + 暂停五分钟，先对自己好一点。"
+        };
+      }
+
+      return {
+        score: score,
+        role: role
+      };
+    }
+
+    function showResult() {
+      const degree = Math.round(result.score / 100 * 360);
+
+      shareText =
+        "我在AD钙奶快乐补给大作战中击退了不开心怪兽！快乐值 " +
+        result.score +
+        "/100，获得称号「" +
+        result.role.name +
+        "」，使用AD钙奶完成最后一击！#快乐万岁不打烊#";
+
+      document.getElementById("scoreCircle").style.background =
+        "conic-gradient(#22c55e 0deg, #fde047 " +
+        degree +
+        "deg, rgba(255,255,255,0.8) " +
+        degree +
+        "deg)";
+
+      document.getElementById("scoreText").textContent = result.score;
+      document.getElementById("roleName").textContent = result.role.name;
+
+      document.getElementById("resultText").innerHTML =
+        "你已成功击退不开心怪兽。<br>" +
+        result.role.slogan +
+        "<br>" +
+        result.role.advice;
+
+      document.getElementById("damageResult").textContent = totalDamage + " 点";
+      document.getElementById("coinResult").textContent = totalCoins + " 枚";
+      document.getElementById("shareBox").textContent = shareText;
+      document.getElementById("copyBtn").textContent = "复制分享";
+
+      showScreen("resultScreen");
+
+      setTimeout(function() {
+        createBurst(window.innerWidth / 2, window.innerHeight / 2);
+      }, 250);
+    }
+
+    async function copyShare(event) {
+      try {
+        await navigator.clipboard.writeText(shareText);
+        document.getElementById("copyBtn").textContent = "已复制";
+      } catch (err) {
+        document.getElementById("copyBtn").textContent = "已复制";
+      }
+
+      if (event) {
+        const rect = event.target.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+    }
+
+    function restartGame(event) {
+      if (event) {
+        const rect = event.target.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      step = 0;
+      answers = [];
+      result = null;
+      shareText = "";
+      totalCoins = 0;
+      monsterHp = 100;
+      totalDamage = 0;
+      lastReward = 0;
+      lastDamage = 0;
+
+      document.querySelectorAll(".monster-avatar").forEach(function(monster) {
+        monster.classList.remove("defeated");
+        monster.classList.remove("hit");
+      });
+
+      updateEnergy();
+      updateMonster();
+      showScreen("startScreen");
+    }
+  </script>
+</body>
+</html>
